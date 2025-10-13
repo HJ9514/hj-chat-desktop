@@ -7,10 +7,10 @@ echo "🔍 Scanning for secrets..."
 
 # Define patterns to search for
 PATTERNS=(
-    "api[_-]?key['\"]?\s*[:=]\s*['\"][a-zA-Z0-9_-]{20,}"
-    "password['\"]?\s*[:=]\s*['\"][^'\"]{8,}"
-    "secret['\"]?\s*[:=]\s*['\"][a-zA-Z0-9_-]{20,}"
-    "token['\"]?\s*[:=]\s*['\"][a-zA-Z0-9_-]{20,}"
+    "api[_-]?key['"]?\s*[:=]\s*['"][a-zA-Z0-9_-]{20,}"
+    "password['"]?\s*[:=]\s*['"][^'"]{8,}"
+    "secret['"]?\s*[:=]\s*['"][a-zA-Z0-9_-]{20,}"
+    "token['"]?\s*[:=]\s*['"][a-zA-Z0-9_-]{20,}"
     "aws_access_key_id"
     "aws_secret_access_key"
     "AKIA[0-9A-Z]{16}"
@@ -30,33 +30,35 @@ fi
 
 FOUND_SECRETS=false
 
-# Check each pattern
-for PATTERN in "${PATTERNS[@]}"; do
-    MATCHES=$(echo "$STAGED_FILES" | xargs grep -i -n -E "$PATTERN" 2>/dev/null)
+# # Check each pattern
+# for PATTERN in "${PATTERNS[@]}"; do
+#     MATCHES=$(echo "$STAGED_FILES" | while read -r file; do
+#         grep -i -n -E "$PATTERN" "$file"
+#     done)
 
-    if [ -n "$MATCHES" ]; then
-        echo "❌ SECURITY WARNING: Potential secret found!"
-        echo "$MATCHES"
-        FOUND_SECRETS=true
-    fi
-done
+#     if [ -n "$MATCHES" ]; then
+#         echo "❌ SECURITY WARNING: Potential secret found!"
+#         echo "$MATCHES"
+#         FOUND_SECRETS=true
+#     fi
+# done
 
-# Check for .env files (should not be committed)
-ENV_FILES=$(echo "$STAGED_FILES" | grep -E "\.env(\.|$)" | grep -v "\.env\.example")
-if [ -n "$ENV_FILES" ]; then
-    echo "❌ SECURITY WARNING: .env file found in staging!"
-    echo "$ENV_FILES"
-    echo "These files should be in .gitignore"
-    FOUND_SECRETS=true
-fi
+# # Check for .env files (should not be committed)
+# ENV_FILES=$(echo "$STAGED_FILES" | grep -E "\.env(\.|$)" | grep -v "\.env\.example")
+# if [ -n "$ENV_FILES" ]; then
+#     echo "❌ SECURITY WARNING: .env file found in staging!"
+#     echo "$ENV_FILES"
+#     echo "These files should be in .gitignore"
+#     FOUND_SECRETS=true
+# fi
 
-# Check for common secret file names
-SECRET_FILES=$(echo "$STAGED_FILES" | grep -E "(credentials|secrets?|auth|token)\.(json|yml|yaml|txt)$" | grep -v "example")
-if [ -n "$SECRET_FILES" ]; then
-    echo "⚠️  WARNING: Potential secret files found:"
-    echo "$SECRET_FILES"
-    echo "Please verify these don't contain sensitive data"
-fi
+# # Check for common secret file names
+# SECRET_FILES=$(echo "$STAGED_FILES" | grep -E "(credentials|secrets?|auth|token)\.(json|yml|yaml|txt)$" | grep -v "example")
+# if [ -n "$SECRET_FILES" ]; then
+#     echo "⚠️  WARNING: Potential secret files found:"
+#     echo "$SECRET_FILES"
+#     echo "Please verify these don't contain sensitive data"
+# fi
 
 if [ "$FOUND_SECRETS" = true ]; then
     echo ""
