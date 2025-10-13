@@ -8,7 +8,7 @@ echo "🔍 Scanning for secrets..."
 # Define patterns to search for
 PATTERNS=(
     "api[_-]?key['"]?\s*[:=]\s*['"][a-zA-Z0-9_-]{20,}"
-    "password['"]?\s*[:=]\s*['"][^'"]{8,}"
+    "password['"]?\s*[:=]\s*['"][^'\"]{8,}"
     "secret['"]?\s*[:=]\s*['"][a-zA-Z0-9_-]{20,}"
     "token['"]?\s*[:=]\s*['"][a-zA-Z0-9_-]{20,}"
     "aws_access_key_id"
@@ -43,17 +43,19 @@ FOUND_SECRETS=false
 #     fi
 # done
 
-# # Check for .env files (should not be committed)
-# ENV_FILES=$(echo "$STAGED_FILES" | grep -E "\.env(\.|$)" | grep -v "\.env\.example")
-# if [ -n "$ENV_FILES" ]; then
-#     echo "❌ SECURITY WARNING: .env file found in staging!"
-#     echo "$ENV_FILES"
-#     echo "These files should be in .gitignore"
-#     FOUND_SECRETS=true
-# fi
+# Check for .env files (should not be committed)
+echo "Staged files for .env check: $STAGED_FILES"
+ENV_FILES=$(echo "$STAGED_FILES" | grep -E ".env" | grep -v "\\.env\\.example")
+echo "Found .env files: $ENV_FILES"
+if [ -n "$ENV_FILES" ]; then
+    echo "❌ SECURITY WARNING: .env file found in staging!"
+    echo "$ENV_FILES"
+    echo "These files should be in .gitignore"
+    FOUND_SECRETS=true
+fi
 
 # # Check for common secret file names
-# SECRET_FILES=$(echo "$STAGED_FILES" | grep -E "(credentials|secrets?|auth|token)\.(json|yml|yaml|txt)$" | grep -v "example")
+# SECRET_FILES=$(echo "$STAGED_FILES" | grep -E "(credentials|secrets?|auth|token)\\.(json|yml|yaml|txt)$" | grep -v "example")
 # if [ -n "$SECRET_FILES" ]; then
 #     echo "⚠️  WARNING: Potential secret files found:"
 #     echo "$SECRET_FILES"
