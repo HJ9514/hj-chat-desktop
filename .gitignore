@@ -1,0 +1,163 @@
+# HJ Chat Desktop - .gitignore
+# Comprehensive security and development ignore rules
+
+# ===========================
+# Security & Credentials (CRITICAL)
+# ===========================
+# NEVER commit these files - they contain sensitive data
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+mcp-auth-config.json
+mcp-config.json
+mcp-config.json.backup
+mcp-config-FULL-*.json
+auth-config.json
+user-info.json
+credentials.json
+secrets.json
+*.secret
+.env.local
+.env.production
+
+# API Keys and tokens
+*api-key*
+*apikey*
+*access-token*
+*access_token*
+
+# ===========================
+# Dependencies
+# ===========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ===========================
+# Build Output
+# ===========================
+dist/
+build/
+out/
+*.app
+*.exe
+*.dmg
+*.deb
+*.rpm
+*.AppImage
+
+# Electron build
+electron-builder.yml
+release/
+app/
+
+# ===========================
+# IDE & Editor
+# ===========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*~
+.DS_Store
+Thumbs.db
+
+# ===========================
+# Logs
+# ===========================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# ===========================
+# OS Files
+# ===========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Windows
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ===========================
+# Temporary Files
+# ===========================
+*.tmp
+*.temp
+*.cache
+.cache/
+tmp/
+temp/
+
+# ===========================
+# Backups
+# ===========================
+*.bak
+*.backup
+*.old
+*~
+
+# ===========================
+# Testing
+# ===========================
+coverage/
+.nyc_output/
+*.test.js.snap
+.jest/
+
+# ===========================
+# Project Specific
+# ===========================
+# User data
+user-data/
+chats/
+settings.json
+chat-history.json
+
+# Screenshots and recordings
+screenshots/
+error/
+*.png
+*.jpg
+*.jpeg
+!icon.png
+!logo.png
+!assets/**/*.png
+!assets/**/*.jpg
+
+# Old/archived files
+archived-files-*/
+old-*/
+backup-*/
+FILES-TO-DELETE.txt
+
+# ===========================
+# Documentation (Keep main docs)
+# ===========================
+!README.md
+!CHANGELOG.md
+!LICENSE
+!CONTRIBUTING.md
+!SECURITY_FIXES.md
+!UI_UX_IMPROVEMENTS.md
+!AUDIT_SUMMARY.md

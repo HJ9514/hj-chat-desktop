@@ -1,0 +1,101 @@
+{
+  "name": "hj-chat-desktop",
+  "version": "2.0.0",
+  "description": "HJ Chat - AI Assistant Desktop Application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron .",
+    "build": "npm run build:prod",
+    "build:prod": "npm ci --production && NODE_ENV=production electron-builder --win --x64",
+    "build:dir": "npm ci --production && electron-builder --win --x64 --dir",
+    "build:mac": "npm ci --production && NODE_ENV=production electron-builder --mac",
+    "build:linux": "npm ci --production && NODE_ENV=production electron-builder --linux",
+    "build:all": "npm ci --production && NODE_ENV=production electron-builder -mwl",
+    "dist": "npm ci --production && NODE_ENV=production electron-builder",
+    "pack": "electron-builder --dir",
+    "prebuild": "npm ci --production",
+    "postbuild": "npm install",
+    "postinstall": "electron-builder install-app-deps",
+    "test": "node --test tests/ui-components.test.js tests/feature-integration.test.js tests/e2e-scenarios.test.js",
+    "test:all": "node --test tests/*.test.js",
+    "test:security": "node --test tests/security.test.js",
+    "test:ui": "node --test tests/ui-components.test.js",
+    "test:integration": "node --test tests/feature-integration.test.js",
+    "test:e2e": "node --test tests/e2e-scenarios.test.js",
+    "audit": "npm audit --production",
+    "audit:fix": "npm audit fix",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "ai",
+    "chat",
+    "ollama",
+    "desktop",
+    "assistant"
+  ],
+  "author": "HJ",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^38.2.0",
+    "electron-builder": "^25.1.8",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2",
+    "sharp": "^0.34.4",
+    "ws": "^8.14.0"
+  },
+  "build": {
+    "appId": "com.hj.chat",
+    "productName": "HJ Chat",
+    "publish": {
+      "provider": "github",
+      "owner": "your-github-username",
+      "repo": "hj-chat-desktop",
+      "private": false
+    },
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "**/*",
+      "!dist",
+      "!node_modules",
+      "!*.md",
+      "!*.py",
+      "!*.bat",
+      "!*.sh"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "HJ Chat"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-Portable.${ext}"
+    }
+  }
+}

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Enhanced Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(self), camera=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=()">
+    <meta http-equiv="Feature-Policy" content="geolocation 'none'; microphone 'self'; camera 'none'; payment 'none'; usb 'none'">
+    <meta http-equiv="X-Permitted-Cross-Domain-Policies" content="none">
+    <meta http-equiv="X-Download-Options" content="noopen">
+    <meta name="robots" content="noindex, nofollow">
+    <!-- Secure CSP with HTTPS enforcement and nonce support -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' ws://localhost:* wss://localhost:* https://api.openai.com https://*.anthropic.com https://generativelanguage.googleapis.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; block-all-mixed-content;">
+    <title>HJ Chat - Production Ready</title>
+    <link rel="stylesheet" href="styles-consolidated.css">
+    <link rel="stylesheet" href="styles-icon-consistency.css">
+    <link rel="stylesheet" href="styles-mcp-client.css">
+    <link rel="stylesheet" href="styles-theme-aware.css">
+</head>
+<body>
+    <div class="app-container" role="application" aria-label="HJ Chat Application">
+        <!-- Status Bar -->
+        <div id="statusBar" class="status-bar" role="status" aria-live="polite">
+            <span id="statusIndicator">Loading modules...</span>
+            <span id="moduleCount">0/25 modules</span>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar" role="navigation" aria-label="Chat navigation">
+                <div class="sidebar-header">
+                    <h1>HJ Chat</h1>
+                </div>
+
+                <div class="gems-section">
+                    <div class="section-header">
+                        <span>Custom Instructions</span>
+                        <button id="gemsAddBtn" class="btn-icon" aria-label="Add custom instruction">⊕</button>
+                    </div>
+                    <div id="gemsList" class="gems-list"></div>
+                </div>
+
+                <div class="chat-list-section">
+                    <div class="section-header">
+                        <span>◯ Chats</span>
+                        <div class="chat-controls">
+                            <button id="newChatBtn" class="btn-icon" title="New chat">⊕</button>
+                            <button id="selectAllChatsBtn" class="btn-icon" title="Select all">◯</button>
+                            <button id="exportSelectedChatsBtn" class="btn-icon" title="Export selected">⊡</button>
+                            <button id="deleteSelectedChatsBtn" class="btn-icon" title="Delete selected">⊖</button>
+                        </div>
+                    </div>
+                    <div id="chatList" class="chat-list"></div>
+                </div>
+
+                <!-- MCP Section (Claude Desktop style) -->
+                <div class="mcp-sidebar-section">
+                    <button id="mcpToggle" class="mcp-sidebar-toggle" title="Toggle MCP Panel">
+                        <span class="mcp-icon">🔌</span>
+                        <span class="mcp-label">MCP Servers</span>
+                        <span class="mcp-badge" id="mcpBadge" style="display: none;">0</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content" role="main" aria-label="Chat conversation">
+                <!-- Header -->
+                <header class="header" role="banner">
+                    <button id="sidebarToggle" class="btn-icon" title="Toggle Sidebar" aria-label="Toggle sidebar" aria-expanded="true">☰</button>
+                    <select id="unifiedModelSelect" class="unified-model-select" aria-label="Select AI model">
+                        <optgroup label="🆓 FREE - Ollama (Local - Requires Installation)">
+                            <option value="ollama:tinyllama:latest">TinyLlama - Fastest (FREE)</option>
+                            <option value="ollama:gemma2:2b">Gemma 2B - Balanced (FREE)</option>
+                            <option value="ollama:llama2">Llama 2 - Quality (FREE)</option>
+                            <option value="ollama:mistral">Mistral 7B - Advanced (FREE)</option>
+                        </optgroup>
+                        <optgroup label="🆓 FREE - Google Gemini (Free Tier - 15 req/min)">
+                            <option value="gemini:gemini-1.5-flash">Gemini 1.5 Flash (FREE)</option>
+                            <option value="gemini:gemini-pro">Gemini Pro (FREE)</option>
+                        </optgroup>
+                        <optgroup label="💰 PAID - Google Gemini (Requires API Key)">
+                            <option value="gemini:gemini-1.5-pro">Gemini 1.5 Pro (~$7/M tokens)</option>
+                        </optgroup>
+                        <optgroup label="💰 PAID - OpenAI (Requires API Key)">
+                            <option value="openai:gpt-4o">GPT-4o Latest (~$5/M tokens)</option>
+                            <option value="openai:gpt-4o-mini">GPT-4o Mini (~$0.30/M tokens)</option>
+                            <option value="openai:gpt-4-turbo">GPT-4 Turbo (~$10/M tokens)</option>
+                            <option value="openai:gpt-3.5-turbo">GPT-3.5 Turbo (~$0.50/M tokens)</option>
+                        </optgroup>
+                        <optgroup label="💰 PAID - Claude/Anthropic (Requires API Key)">
+                            <option value="anthropic:claude-3-5-sonnet-20241022">Claude 3.5 Sonnet (~$3/M tokens)</option>
+                            <option value="anthropic:claude-3-opus-20240229">Claude 3 Opus (~$15/M tokens)</option>
+                            <option value="anthropic:claude-3-haiku-20240307">Claude 3 Haiku (~$0.25/M tokens)</option>
+                        </optgroup>
+                    </select>
+                    <button id="installOllamaBtn" class="btn-secondary" title="How to get FREE models">Get FREE Models</button>
+                    <div class="header-actions">
+                        <button id="selectAllBtn" class="btn-icon" title="Select All Messages" aria-label="Select all messages">⊞</button>
+                        <button id="clearChatBtn" class="btn-icon" title="Clear Chat" aria-label="Clear chat history">✕</button>
+                        <button id="exportChatBtn" class="btn-icon" title="Export Chat" aria-label="Export chat to file">↓</button>
+                        <button id="themeToggle" class="btn-icon" title="Toggle Theme" aria-label="Change theme" aria-haspopup="true">◑</button>
+                        <button id="settingsBtn" class="btn-icon" title="Settings" aria-label="Open settings">⚙</button>
+                    </div>
+                </header>
+
+                <!-- Chat Area -->
+                <div id="chatArea" class="chat-area" role="log" aria-label="Chat messages" aria-live="polite"></div>
+
+                <!-- Input Area -->
+                <div class="input-area" role="form" aria-label="Message input">
+                    <div id="attachedFiles" class="attached-files"></div>
+
+                    <div class="input-container">
+                        <div class="input-wrapper">
+                            <button type="button" id="mcpToolboxBtn" class="attachment-btn mcp-toolbox-btn" title="MCP Tools & Resources" aria-label="MCP toolbox" onclick="window.OllamaApp && window.OllamaApp.getModule('features/mcp-enhanced') && window.OllamaApp.getModule('features/mcp-enhanced').toggleToolbox()">🔧</button>
+                            <button type="button" id="attachBtn" class="attachment-btn" title="Attach file" aria-label="Attach file" onclick="document.getElementById('fileInput') && document.getElementById('fileInput').click()">📎</button>
+                            <input
+                                type="file"
+                                id="fileInput"
+                                multiple
+                                accept=".txt,.pdf,.png,.jpg,.jpeg,.gif,.webp,.bmp,.svg,.json,.md,.doc,.docx,.xls,.xlsx,.csv"
+                                style="display: none;"
+                            >
+
+                            <textarea
+                                id="userInput"
+                                class="user-input"
+                                placeholder="Type your message..."
+                                rows="1"
+                                autofocus
+                                aria-label="Message input"
+                                aria-required="false"
+                            ></textarea>
+
+                            <button type="button" id="voiceBtn" class="attachment-btn" title="Voice input" aria-label="Start voice input" onclick="window.OllamaApp && window.OllamaApp.getModule('features/voice-input') && window.OllamaApp.getModule('features/voice-input').toggleRecording()">🎤</button>
+                            <button type="button" id="sendBtn" class="send-btn-inline" title="Send message" aria-label="Send message" onclick="window.OllamaApp && window.OllamaApp.getModule('events') && window.OllamaApp.getModule('events').emit('sendMessage')">➤</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- MCP Panel -->
+        <div class="mcp-panel" id="mcpPanel" role="complementary" aria-label="MCP Servers Panel" aria-hidden="true">
+            <div class="mcp-header">
+                <div class="mcp-title">
+                    <span>🔌</span>
+                    <span>MCP Servers</span>
+                </div>
+                <button class="mcp-close" id="mcpClose" title="Close MCP panel">✕</button>
+            </div>
+
+            <div class="mcp-content">
+                <!-- Content will be dynamically generated by mcp-enhanced.js -->
+            </div>
+        </div>
+
+        <!-- Settings Modal - Claude Style -->
+        <div class="settings-modal" id="settingsModal" style="display: none;" role="dialog" aria-label="Settings">
+            <div class="settings-container">
+                <!-- Settings Sidebar -->
+                <div class="settings-sidebar">
+                    <div class="settings-sidebar-header">
+                        <h2>Settings</h2>
+                    </div>
+                    <nav class="settings-nav">
+                        <button class="settings-nav-item active" data-section="general">
+                            <span class="nav-icon">⚙️</span>
+                            <span>General</span>
+                        </button>
+                        <button class="settings-nav-item" data-section="appearance">
+                            <span class="nav-icon">🎨</span>
+                            <span>Appearance</span>
+                        </button>
+                        <button class="settings-nav-item" data-section="api-keys">
+                            <span class="nav-icon">🔑</span>
+                            <span>API Keys</span>
+                        </button>
+                        <button class="settings-nav-item" data-section="mcp-servers">
+                            <span class="nav-icon">🔌</span>
+                            <span>MCP Servers</span>
+                        </button>
+                        <button class="settings-nav-item" data-section="advanced">
+                            <span class="nav-icon">🔧</span>
+                            <span>Advanced</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Settings Main Content -->
+                <div class="settings-main">
+                    <button class="settings-close" id="settingsClose" title="Close settings" aria-label="Close settings">✕</button>
+
+                    <!-- General Section -->
+                    <div class="settings-panel active" id="panel-general">
+                        <div class="settings-panel-header">
+                            <h3>General</h3>
+                            <p class="settings-panel-description">Manage your general application preferences</p>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <label class="setting-label">Ollama URL</label>
+                                    <p class="setting-description">Local Ollama server endpoint</p>
+                                </div>
+                                <div class="setting-control">
+                                    <input type="text" id="ollamaUrl" class="setting-input" placeholder="http://localhost:11434" />
+                                    <button id="testOllamaBtn" class="btn-test">Test Connection</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <label class="setting-label">Max File Size</label>
+                                    <p class="setting-description">Maximum upload size for attachments</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select id="maxFileSize" class="setting-select">
+                                        <option value="5">5 MB</option>
+                                        <option value="10" selected>10 MB</option>
+                                        <option value="25">25 MB</option>
+                                        <option value="50">50 MB</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <label class="setting-label">Auto-save chats</label>
+                                    <p class="setting-description">Automatically save conversation history</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="autoSaveChats" checked />
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appearance Section -->
+                    <div class="settings-panel" id="panel-appearance">
+                        <div class="settings-panel-header">
+                            <h3>Appearance</h3>
+                            <p class="settings-panel-description">Customize the look and feel of HJ Chat</p>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <label class="setting-label">Theme</label>
+                                    <p class="setting-description">Choose your preferred color scheme</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select id="themeSelect" class="setting-select">
+                                        <option value="dark">Dark</option>
+                                        <option value="light">Light</option>
+                                        <option value="system">System</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <label class="setting-label">Compact mode</label>
+                                    <p class="setting-description">Reduce spacing for more content visibility</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="compactMode" />
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <label class="setting-label">Show timestamps</label>
+                                    <p class="setting-description">Display message timestamps</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="showTimestamps" checked />
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- API Keys Section -->
+                    <div class="settings-panel" id="panel-api-keys">
+                        <div class="settings-panel-header">
+                            <h3>API Keys</h3>
+                            <p class="settings-panel-description">Configure your AI provider credentials</p>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="api-provider-card">
+                                <div class="provider-header">
+                                    <span class="provider-icon">🤖</span>
+                                    <div>
+                                        <h4>OpenAI</h4>
+                                        <p>GPT-4, GPT-3.5 Turbo models</p>
+                                    </div>
+                                </div>
+                                <div class="provider-input-group">
+                                    <input type="password" id="openaiKey" class="setting-input" placeholder="sk-..." />
+                                    <button id="testOpenAIBtn" class="btn-test">Test</button>
+                                </div>
+                            </div>
+
+                            <div class="api-provider-card">
+                                <div class="provider-header">
+                                    <span class="provider-icon">🎭</span>
+                                    <div>
+                                        <h4>Anthropic</h4>
+                                        <p>Claude models</p>
+                                    </div>
+                                </div>
+                                <div class="provider-input-group">
+                                    <input type="password" id="anthropicKey" class="setting-input" placeholder="sk-ant-..." />
+                                    <button id="testAnthropicBtn" class="btn-test">Test</button>
+                                </div>
+                            </div>
+
+                            <div class="api-provider-card">
+                                <div class="provider-header">
+                                    <span class="provider-icon">💎</span>
+                                    <div>
+                                        <h4>Google Gemini</h4>
+                                        <p>Gemini Pro, Flash models</p>
+                                    </div>
+                                </div>
+                                <div class="provider-input-group">
+                                    <input type="password" id="geminiKey" class="setting-input" placeholder="AIza..." />
+                                    <button id="testGeminiBtn" class="btn-test">Test</button>
+                                </div>
+                            </div>
+
+                            <div id="apiStatus" class="status-message"></div>
+                        </div>
+                    </div>
+
+                    <!-- MCP Servers Section -->
+                    <div class="settings-panel" id="panel-mcp-servers">
+                        <div class="settings-panel-header">
+                            <h3>MCP Servers</h3>
+                            <p class="settings-panel-description">Configure Model Context Protocol servers</p>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="mcp-servers-list" id="mcpServersList">
+                                <!-- MCP servers will be dynamically added here -->
+                                <div class="mcp-empty-state" id="mcpEmptyState">
+                                    <div class="empty-state-icon">🔌</div>
+                                    <h4>No MCP servers configured</h4>
+                                    <p>Add MCP servers to extend functionality with tools and resources</p>
+                                </div>
+                            </div>
+
+                            <button id="addMcpServerBtn" class="btn-primary">
+                                <span>➕</span>
+                                <span>Add MCP Server</span>
+                            </button>
+
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <label class="setting-label">Auto-connect on startup</label>
+                                    <p class="setting-description">Automatically connect to enabled servers when app starts</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="mcpAutoConnect" checked />
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div id="mcpStatus" class="status-message"></div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Section -->
+                    <div class="settings-panel" id="panel-advanced">
+                        <div class="settings-panel-header">
+                            <h3>Advanced</h3>
+                            <p class="settings-panel-description">Advanced settings and data management</p>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <label class="setting-label">Storage used</label>
+                                    <p class="setting-description">Total space used by chat history and settings</p>
+                                </div>
+                                <div class="setting-control">
+                                    <span id="storageUsed" class="storage-info">0 KB</span>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <label class="setting-label">Clear all data</label>
+                                    <p class="setting-description">Delete all chats, settings, and API keys</p>
+                                </div>
+                                <div class="setting-control">
+                                    <button id="clearStorageBtn" class="btn-danger-outline">Clear Data</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <label class="setting-label">Developer mode</label>
+                                    <p class="setting-description">Enable advanced debugging features</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="developerMode" />
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Footer -->
+                    <div class="settings-footer">
+                        <button id="cancelSettingsBtn" class="btn-secondary">Cancel</button>
+                        <button id="saveSettingsBtn" class="btn-primary">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Polyfills (must load first) -->
+    <script src="utils/polyfills.js"></script>
+    
+    <!-- Module Dependencies -->
+    <script src="core/module-deps.js"></script>
+
+    <!-- Module Loader -->
+    <script>
+        // Module loading system with dependency resolution
+        window.ModuleLoader = {
+            modules: [
+                // Core (must load first)
+                'core/app.js',
+                'core/config.js',
+                'core/dom.js',
+                'core/dom-cache.js',
+                'core/events.js',
+                'core/storage.js',
+                'core/chat-repository.js',
+                'core/error-boundary.js',
+                'core/error-recovery-enhancements.js',
+                'core/performance-monitor.js',
+                'core/cleanup.js',
+                'core/cleanup-integration.js',
+
+                // UI
+                'ui/messages.js',
+                'ui/sidebar.js',
+                'ui/input.js',
+                'ui/notifications.js',
+
+                // Features
+                'features/chat.js',
+                'features/gems.js',
+                'features/empty-state.js',  // Empty state UI
+                'features/model-selector.js',  // Enhanced model selector
+                'features/keyboard-shortcuts.js',  // Keyboard shortcuts overlay
+                'features/chat-search.js',  // Chat search & filter
+                'features/chat-history.js',  // Chat history sidebar
+                'features/mobile-navigation.js',  // Mobile drawer, swipe gestures & bottom sheets
+                'features/voice-input.js',  // Enhanced voice input
+                'features/free-models-helper.js',  // Free models installation guide
+                'features/mcp-auth-loader.js',  // Load auth config first
+                'features/mcp-enhanced.js',
+                'features/mcp-secure.js',
+                'features/mcp-client.js',
+                'features/mcp-telemetry.js',
+                'features/theme.js',
+                'features/settings.js',
+
+                // Services
+                'services/ai-providers.js',
+                'services/api.js',
+
+                // Utils
+                'utils/polyfills.js',
+                'utils/dompurify.js',
+                'utils/dom-sanitizer.js',
+                'utils/file-validator.js',
+                'utils/security.js',
+                'utils/secure-storage.js',
+                'utils/csrf-protection.js',
+                'utils/csp-nonce-generator.js',
+                'utils/rate-limiter.js',
+                'utils/error-handler.js',
+                'utils/request-deduplicator.js',
+                'utils/error-sanitizer.js',
+                'utils/api-helpers.js',
+                'utils/session-manager.js',
+                'utils/helpers.js',
+
+                // Enhancements
+                'enhancements/performance.js',
+                'enhancements/keyboard.js',
+                'enhancements/autosave.js',
+                'enhancements/audio.js',
+                'enhancements/error-handler.js',
+                'enhancements/loading.js'
+            ],
+
+            loaded: 0,
+            total: 0,
+
+            async loadAll() {
+                // Sort modules by dependencies
+                if (window.ModuleDependencies) {
+                    this.modules = window.ModuleDependencies.sortByDependencies(this.modules);
+                    console.log('[Loader] Modules sorted by dependencies');
+                }
+
+                this.total = this.modules.length;
+                console.log(`[Loader] Loading ${this.total} modules...`);
+
+                for (const module of this.modules) {
+                    await this.loadModule(module);
+                }
+
+                console.log('[Loader] All modules loaded!');
+                this.onComplete();
+            },
+
+            async loadModule(path) {
+                return new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = path;
+                    script.onload = () => {
+                        this.loaded++;
+                        this.updateStatus(`Loaded ${path}`, this.loaded);
+                        console.log(`[Loader] ✓ ${path}`);
+                        resolve();
+                    };
+                    script.onerror = (e) => {
+                        console.error(`[Loader] ✗ Failed to load ${path}`, e);
+                        this.updateStatus(`Failed: ${path}`, this.loaded);
+                        // Continue loading other modules
+                        resolve();
+                    };
+                    document.head.appendChild(script);
+                });
+            },
+
+            updateStatus(message, count) {
+                const statusIndicator = document.getElementById('statusIndicator');
+                const moduleCount = document.getElementById('moduleCount');
+
+                if (statusIndicator) {
+                    statusIndicator.textContent = message;
+                }
+                if (moduleCount) {
+                    moduleCount.textContent = `${count}/${this.total} modules`;
+                }
+            },
+
+            onComplete() {
+                // Hide status bar after a delay
+                setTimeout(() => {
+                    const statusBar = document.getElementById('statusBar');
+                    if (statusBar) {
+                        statusBar.style.display = 'none';
+                    }
+                }, 2000);
+
+                // Check app status
+                if (window.OllamaApp) {
+                    console.log('[Loader] App ready!');
+                    window.OllamaApp.checkStatus();
+                }
+            }
+        };
+
+        // Start loading when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                ModuleLoader.loadAll();
+            });
+        } else {
+            ModuleLoader.loadAll();
+        }
+
+        // Global shortcuts
+        window.sendMessage = function() {
+            if (window.OllamaApp) {
+                const events = window.OllamaApp.getModule('events');
+                if (events) {
+                    events.emit('sendMessage');
+                }
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+/* Theme-Aware Button Styles */
+/* This ensures all buttons and toggles adapt to the current theme */
+
+:root {
+    /* Light theme colors */
+    --btn-color-light: #000000;
+    --btn-bg-light: transparent;
+    --btn-border-light: rgba(0, 0, 0, 0.12);
+    --btn-hover-bg-light: rgba(0, 0, 0, 0.03);
+    --btn-hover-border-light: rgba(0, 0, 0, 0.2);
+
+    /* Dark theme colors (default) */
+    --btn-color-dark: #ffffff;
+    --btn-bg-dark: transparent;
+    --btn-border-dark: rgba(255, 255, 255, 0.12);
+    --btn-hover-bg-dark: rgba(255, 255, 255, 0.03);
+    --btn-hover-border-dark: rgba(255, 255, 255, 0.2);
+
+    /* Active theme variables */
+    --btn-color: var(--btn-color-dark);
+    --btn-bg: var(--btn-bg-dark);
+    --btn-border: var(--btn-border-dark);
+    --btn-hover-bg: var(--btn-hover-bg-dark);
+    --btn-hover-border: var(--btn-hover-border-dark);
+}
+
+/* Light theme overrides */
+body.light-theme {
+    --btn-color: var(--btn-color-light);
+    --btn-bg: var(--btn-bg-light);
+    --btn-border: var(--btn-border-light);
+    --btn-hover-bg: var(--btn-hover-bg-light);
+    --btn-hover-border: var(--btn-hover-border-light);
+}
+
+/* Apply theme colors to all icon buttons */
+.btn-icon {
+    color: var(--btn-color) !important;
+    background: var(--btn-bg) !important;
+    border-color: var(--btn-border) !important;
+    /* Remove any filters that might affect color */
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+.btn-icon:hover {
+    color: var(--btn-color) !important;
+    background: var(--btn-hover-bg) !important;
+    border-color: var(--btn-hover-border) !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+/* Header action buttons specifically */
+.header-actions .btn-icon {
+    color: var(--btn-color) !important;
+}
+
+.header-actions .btn-icon:hover {
+    color: var(--btn-color) !important;
+    opacity: 1 !important;
+}
+
+/* Special states for specific buttons */
+#selectAllBtn {
+    color: var(--btn-color) !important;
+}
+
+#clearChatBtn {
+    color: var(--btn-color) !important;
+}
+
+#clearChatBtn:hover {
+    color: #ff9664 !important; /* Orange warning color */
+    border-color: rgba(255, 150, 100, 0.3) !important;
+}
+
+#exportChatBtn {
+    color: var(--btn-color) !important;
+}
+
+#mcpBtn {
+    color: var(--btn-color) !important;
+}
+
+#mcpBtn.connected::after {
+    background: #64ff64; /* Green indicator stays the same */
+}
+
+#themeToggle {
+    color: var(--btn-color) !important;
+}
+
+#settingsBtn {
+    color: var(--btn-color) !important;
+}
+
+/* Sidebar toggle button */
+#sidebarToggle {
+    color: var(--btn-color) !important;
+}
+
+/* Chat control buttons */
+.chat-controls .btn-icon {
+    color: var(--btn-color) !important;
+}
+
+/* New chat and add gem buttons */
+#newChatBtn,
+#gemsAddBtn {
+    color: var(--btn-color) !important;
+}
+
+/* Select all chats button state */
+#selectAllChatsBtn {
+    color: var(--btn-color) !important;
+}
+
+#selectAllChatsBtn.checked {
+    background: var(--btn-hover-bg) !important;
+    border-color: var(--btn-hover-border) !important;
+}
+
+/* Delete button special hover */
+#deleteSelectedChatsBtn:hover {
+    color: #ff9696 !important; /* Red warning */
+    border-color: rgba(255, 100, 100, 0.3) !important;
+}
+
+/* Export button special hover */
+#exportSelectedChatsBtn:hover {
+    color: #96ff96 !important; /* Green success */
+    border-color: rgba(100, 255, 100, 0.3) !important;
+}
+
+/* Message action buttons */
+.action-btn {
+    color: var(--btn-color) !important;
+    opacity: 0.7 !important;
+}
+
+.action-btn:hover {
+    color: var(--btn-color) !important;
+    opacity: 1 !important;
+    background: var(--btn-hover-bg) !important;
+}
+
+/* Input area buttons */
+.attachment-btn,
+.send-btn-inline,
+.voice-btn {
+    color: var(--btn-color) !important;
+}
+
+.attachment-btn:hover,
+.send-btn-inline:hover,
+.voice-btn:hover {
+    color: var(--btn-color) !important;
+    background: var(--btn-hover-bg) !important;
+    border-color: var(--btn-hover-border) !important;
+}
+
+/* Send button special state */
+.send-btn-inline:hover {
+    color: #64c8ff !important; /* Blue accent */
+    border-color: rgba(100, 200, 255, 0.4) !important;
+}
+
+/* Model select dropdown */
+.model-select {
+    color: var(--btn-color) !important;
+    border-color: var(--btn-border) !important;
+    background-color: var(--bg-secondary) !important;
+}
+
+.model-select option {
+    color: var(--text-primary) !important;
+    background-color: var(--bg-primary) !important;
+}
+
+/* Ensure text remains readable in both themes */
+body.light-theme .btn-icon,
+body.light-theme .action-btn,
+body.light-theme .attachment-btn,
+body.light-theme .send-btn-inline {
+    font-weight: 500; /* Slightly bolder for light theme */
+}
+
+/* Remove any theme-breaking styles */
+.btn-icon,
+.action-btn,
+.attachment-btn,
+.send-btn-inline,
+.chat-action-btn {
+    /* Ensure no grayscale filters */
+    filter: none !important;
+    -webkit-filter: none !important;
+    /* Ensure proper text rendering */
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Focus states for accessibility */
+.btn-icon:focus-visible,
+.action-btn:focus-visible {
+    outline: 2px solid var(--accent-primary) !important;
+    outline-offset: 2px !important;
+}
+
+/* Disabled state */
+.btn-icon:disabled,
+.action-btn:disabled {
+    opacity: 0.3 !important;
+    cursor: not-allowed !important;
+    color: var(--btn-color) !important;
+}
+
+/* MCP Panel buttons */
+.mcp-close {
+    color: var(--btn-color) !important;
+}
+
+.mcp-panel .btn-primary {
+    background: var(--accent-primary) !important;
+    color: white !important; /* Primary buttons stay white */
+}
+
+.mcp-panel .btn-secondary {
+    color: var(--btn-color) !important;
+    border-color: var(--btn-border) !important;
+}
+
+/* Settings modal buttons */
+.settings-close {
+    color: var(--btn-color) !important;
+}
+
+#saveSettingsBtn {
+    background: var(--accent-primary) !important;
+    color: white !important; /* Primary action stays white */
+}
+
+#cancelSettingsBtn {
+    color: var(--btn-color) !important;
+    border-color: var(--btn-border) !important;
+}
+
+#clearStorageBtn {
+    background: #dc3545 !important;
+    color: white !important; /* Danger button stays white */
+}
+
+#testApiBtn {
+    color: var(--btn-color) !important;
+    border-color: var(--btn-border) !important;
+}

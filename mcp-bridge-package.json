@@ -1,0 +1,17 @@
+{
+  "name": "hj-chat-mcp-bridge",
+  "version": "1.0.0",
+  "description": "MCP Bridge Server for HJ Chat UI",
+  "main": "mcp-bridge-server.js",
+  "scripts": {
+    "start": "node mcp-bridge-server.js",
+    "install-mcp-servers": "npm install -g @modelcontextprotocol/server-filesystem @modelcontextprotocol/server-github @modelcontextprotocol/server-memory"
+  },
+  "dependencies": {
+    "ws": "^8.14.0"
+  },
+  "devDependencies": {},
+  "keywords": ["mcp", "model-context-protocol", "bridge", "websocket"],
+  "author": "",
+  "license": "MIT"
+}

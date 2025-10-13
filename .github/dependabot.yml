@@ -1,0 +1,77 @@
+# Dependabot configuration for automated dependency updates
+# https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  # Enable npm dependency updates
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "your-github-username" # Replace with actual GitHub username
+    assignees:
+      - "your-github-username" # Replace with actual GitHub username
+    labels:
+      - "dependencies"
+      - "security"
+    commit-message:
+      prefix: "deps"
+      prefix-development: "deps-dev"
+      include: "scope"
+    # Group minor and patch updates together
+    groups:
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+    # Always create PRs for major version updates and security fixes
+    ignore:
+      # Add packages to ignore if needed
+      # - dependency-name: "package-name"
+      #   versions: ["1.x", "2.x"]
+    # Security updates
+    versioning-strategy: "increase"
+    allow:
+      - dependency-type: "all"
+    # Rebase strategy
+    rebase-strategy: "auto"
+
+  # Enable GitHub Actions updates
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "github-actions"
+      - "dependencies"
+    commit-message:
+      prefix: "ci"
+
+# Dependabot features enabled:
+# ✅ Weekly dependency scans
+# ✅ Automatic security updates
+# ✅ Group minor/patch updates to reduce PR noise
+# ✅ Separate PRs for major updates
+# ✅ GitHub Actions updates
+# ✅ Auto-rebase when needed
+#
+# To enable Dependabot:
+# 1. Push this file to your GitHub repository
+# 2. Go to repository Settings > Security > Code security and analysis
+# 3. Enable "Dependabot alerts" and "Dependabot security updates"
+# 4. Dependabot will start creating PRs automatically
+#
+# To test locally before enabling:
+# - Dependabot Preview: https://dependabot.com/
+# - Manual check: npm outdated

@@ -1,0 +1,206 @@
+{
+  "servers": {
+    "filesystem": {
+      "name": "Local File System",
+      "description": "Access and manage files on your local computer",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "%USERPROFILE%"],
+      "icon": "📁",
+      "enabled": true,
+      "autoStart": true,
+      "env": {},
+      "capabilities": ["read", "write", "delete", "create", "list"]
+    },
+    "memory": {
+      "name": "Memory Server",
+      "description": "Maintain context and temporary storage across conversations",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "icon": "🧠",
+      "enabled": true,
+      "autoStart": true,
+      "env": {},
+      "capabilities": ["store", "retrieve", "clear"]
+    },
+    "github": {
+      "name": "GitHub Integration",
+      "description": "Access GitHub repositories, issues, and pull requests",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "icon": "🐙",
+      "enabled": false,
+      "autoStart": false,
+      "env": {
+        "GITHUB_TOKEN": ""
+      },
+      "capabilities": ["repo_read", "repo_write", "issues", "pull_requests"],
+      "instructions": "⚠️ SECURITY: Set GITHUB_TOKEN environment variable. Never commit real tokens!"
+    },
+    "postgres": {
+      "name": "PostgreSQL Database",
+      "description": "Connect to PostgreSQL databases",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/yourdatabase"],
+      "icon": "🗄️",
+      "enabled": false,
+      "autoStart": false,
+      "env": {
+        "PGUSER": "",
+        "PGPASSWORD": "",
+        "PGHOST": "localhost",
+        "PGPORT": "5432",
+        "PGDATABASE": ""
+      },
+      "capabilities": ["query", "insert", "update", "delete"],
+      "instructions": "⚠️ SECURITY: Set PG* environment variables. Never commit credentials!"
+    },
+    "slack": {
+      "name": "Slack Workspace",
+      "description": "Send and receive Slack messages",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-slack"],
+      "icon": "💬",
+      "enabled": false,
+      "autoStart": false,
+      "env": {
+        "SLACK_BOT_TOKEN": "",
+        "SLACK_TEAM_ID": ""
+      },
+      "capabilities": ["send_message", "read_messages", "channels"],
+      "instructions": "⚠️ SECURITY: Set SLACK_BOT_TOKEN environment variable. Never commit tokens!"
+    },
+    "google-drive": {
+      "name": "Google Drive",
+      "description": "Access and manage Google Drive files",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-gdrive"],
+      "icon": "📄",
+      "enabled": false,
+      "autoStart": false,
+      "env": {
+        "GOOGLE_CLIENT_ID": "",
+        "GOOGLE_CLIENT_SECRET": "",
+        "GOOGLE_REFRESH_TOKEN": ""
+      },
+      "capabilities": ["read", "write", "list", "search"],
+      "instructions": "⚠️ SECURITY: Set GOOGLE_* environment variables. Never commit OAuth secrets!"
+    },
+    "brave-search": {
+      "name": "Brave Search",
+      "description": "Web search using Brave Search API",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+      "icon": "🔍",
+      "enabled": false,
+      "autoStart": false,
+      "env": {
+        "BRAVE_API_KEY": ""
+      },
+      "capabilities": ["search", "news", "images"],
+      "instructions": "⚠️ SECURITY: Set BRAVE_API_KEY environment variable. Never commit API keys!"
+    },
+    "puppeteer": {
+      "name": "Web Browser Automation",
+      "description": "Automate web browsing and scraping",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-puppeteer"],
+      "icon": "🤖",
+      "enabled": true,
+      "autoStart": true,
+      "env": {},
+      "capabilities": ["navigate", "screenshot", "scrape", "interact"],
+      "instructions": "No credentials needed"
+    },
+    "sequential-thinking": {
+      "name": "Sequential Thinking",
+      "description": "Enhanced reasoning and step-by-step problem solving",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "icon": "🧩",
+      "enabled": true,
+      "autoStart": true,
+      "env": {},
+      "capabilities": ["reasoning", "planning", "analysis"],
+      "instructions": "No credentials needed"
+    },
+    "onedrive-local": {
+      "name": "OneDrive Local Folder",
+      "description": "Access OneDrive synced folder on your computer",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "%USERPROFILE%\\OneDrive"],
+      "icon": "☁️",
+      "enabled": true,
+      "autoStart": true,
+      "env": {},
+      "capabilities": ["read", "write", "delete", "create", "list"],
+      "instructions": "No credentials needed - uses local OneDrive folder"
+    },
+    "onedrive-cloud": {
+      "name": "OneDrive Cloud API",
+      "description": "Connect to OneDrive cloud",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-onedrive"],
+      "icon": "☁️📱",
+      "enabled": false,
+      "autoStart": false,
+      "env": {
+        "ONEDRIVE_CLIENT_ID": "",
+        "ONEDRIVE_CLIENT_SECRET": "",
+        "ONEDRIVE_REFRESH_TOKEN": ""
+      },
+      "capabilities": ["read", "write", "delete", "create", "list", "share"],
+      "instructions": "⚠️ SECURITY: Set ONEDRIVE_* environment variables. Never commit OAuth secrets!"
+    },
+    "monday": {
+      "name": "Monday.com Workspace",
+      "description": "Manage Monday.com boards, items, and workflows",
+      "command": "npx",
+      "args": ["-y", "@mondaydotcomorg/monday-api-mcp"],
+      "icon": "📋",
+      "enabled": false,
+      "autoStart": false,
+      "env": {
+        "MONDAY_API_TOKEN": "",
+        "MONDAY_WORKSPACE": ""
+      },
+      "capabilities": ["boards", "items", "columns", "updates", "users", "automation"],
+      "instructions": "⚠️ SECURITY: Set MONDAY_API_TOKEN environment variable. Never commit API tokens!"
+    }
+  },
+  "security": {
+    "requireAuth": true,
+    "authMethod": "token",
+    "allowedOrigins": [
+      "http://localhost:8080",
+      "http://localhost:3000",
+      "http://127.0.0.1:8080",
+      "http://127.0.0.1:3000",
+      "file:///"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "maxRequests": 100,
+      "windowMs": 60000
+    },
+    "sandbox": {
+      "enabled": true,
+      "allowedCommands": ["npx", "node", "node.exe", "python", "python.exe"],
+      "blockedPaths": [
+        "C:\\Windows\\System32",
+        "C:\\Program Files",
+        "C:\\Program Files (x86)"
+      ]
+    }
+  },
+  "features": {
+    "autoStart": true,
+    "reconnect": true,
+    "reconnectDelay": 5000,
+    "maxReconnectAttempts": 10,
+    "logging": {
+      "enabled": true,
+      "level": "info",
+      "file": "mcp.log"
+    }
+  }
+}

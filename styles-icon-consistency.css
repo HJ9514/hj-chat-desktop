@@ -1,0 +1,332 @@
+/* Icon Consistency Fixes - Hollow/Ghost Icons Only */
+/* This CSS ensures all icons in the sidebar and UI are consistent hollow style */
+
+/* Reset all icon buttons to consistent sizing and styling */
+.btn-icon {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    font-weight: 300 !important;
+    cursor: pointer !important;
+    opacity: 0.9 !important;
+    transition: all var(--transition-fast) !important;
+    border-radius: 8px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-family: system-ui, -apple-system, sans-serif !important;
+    filter: grayscale(100%) !important;
+    -webkit-filter: grayscale(100%) !important;
+}
+
+/* Hover state for all icon buttons */
+.btn-icon:hover {
+    opacity: 1 !important;
+    color: var(--text-primary) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 2px 6px rgba(255, 255, 255, 0.08) !important;
+    filter: none !important;
+}
+
+/* Active/pressed state */
+.btn-icon:active {
+    transform: translateY(0) !important;
+    box-shadow: none !important;
+}
+
+/* Special adjustments for functional icons */
+#selectAllBtn {
+    font-size: 20px !important;
+    font-weight: 300 !important;
+}
+
+#clearChatBtn {
+    font-size: 18px !important;
+    font-weight: 400 !important;
+}
+
+#exportChatBtn {
+    font-size: 24px !important;
+    font-weight: 600 !important;
+    line-height: 28px !important;
+}
+
+#mcpBtn {
+    font-size: 20px !important;
+    font-weight: 400 !important;
+}
+
+#themeToggle {
+    font-size: 20px !important;
+    font-weight: 300 !important;
+}
+
+#settingsBtn {
+    font-size: 20px !important;
+    font-weight: 400 !important;
+}
+
+/* Smaller icons for chat controls */
+.chat-controls .btn-icon {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    font-size: 16px !important;
+    border-radius: 6px !important;
+}
+
+/* Header action buttons */
+.header-actions .btn-icon {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    font-size: 20px !important;
+    margin: 0 2px !important;
+}
+
+/* Consistent spacing for chat controls */
+.chat-controls {
+    display: flex !important;
+    gap: 4px !important;
+    align-items: center !important;
+}
+
+/* Section headers styling */
+.section-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 10px 12px !important;
+    min-height: 44px !important;
+    margin-bottom: 8px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Gems section specific */
+.gems-section .section-header {
+    border-bottom: none !important;
+    margin-bottom: 12px !important;
+}
+
+/* Add button special styling (for new chat and add gem) */
+#newChatBtn,
+#gemsAddBtn {
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+#newChatBtn:hover,
+#gemsAddBtn:hover {
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Select all button state */
+#selectAllChatsBtn.checked {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Delete button hover state */
+#deleteSelectedChatsBtn:hover {
+    border-color: rgba(255, 100, 100, 0.3) !important;
+    color: rgba(255, 150, 150, 0.9) !important;
+}
+
+/* Export button hover state */
+#exportSelectedChatsBtn:hover {
+    border-color: rgba(100, 255, 100, 0.3) !important;
+    color: rgba(150, 255, 150, 0.9) !important;
+}
+
+/* MCP button special styling */
+#mcpBtn {
+    position: relative !important;
+}
+
+#mcpBtn::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(100, 255, 100, 0.8);
+    display: none;
+}
+
+#mcpBtn.connected::after {
+    display: block;
+}
+
+/* Theme toggle special states */
+#themeToggle {
+    transition: transform var(--transition-fast) !important;
+}
+
+#themeToggle:hover {
+    transform: rotate(180deg) !important;
+}
+
+/* Settings button */
+#settingsBtn:hover {
+    transform: rotate(45deg) !important;
+}
+
+/* Clear chat button warning color */
+#clearChatBtn:hover {
+    border-color: rgba(255, 150, 100, 0.3) !important;
+    color: rgba(255, 180, 130, 0.9) !important;
+}
+
+/* Sidebar toggle animation */
+#sidebarToggle {
+    transition: all var(--transition-fast) !important;
+}
+
+#sidebarToggle.rotated {
+    transform: rotate(90deg) !important;
+}
+
+/* Message action buttons (consistent with hollow style) */
+.action-btn {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+    font-weight: 100 !important;
+    cursor: pointer !important;
+    opacity: 0.6 !important;
+    transition: all var(--transition-fast) !important;
+    border-radius: 6px !important;
+    color: var(--text-secondary) !important;
+    filter: none !important;
+}
+
+.action-btn:hover {
+    opacity: 1 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    filter: none !important;
+}
+
+/* Input area buttons */
+.attachment-btn,
+.send-btn-inline {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    font-weight: 100 !important;
+    cursor: pointer !important;
+    opacity: 0.8 !important;
+    transition: all var(--transition-fast) !important;
+    border-radius: 8px !important;
+    color: var(--text-secondary) !important;
+    filter: none !important;
+}
+
+.attachment-btn:hover,
+.send-btn-inline:hover {
+    opacity: 1 !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    color: var(--text-primary) !important;
+    transform: translateY(-1px) !important;
+    filter: none !important;
+}
+
+/* Send button special state */
+.send-btn-inline:hover {
+    border-color: rgba(100, 200, 255, 0.4) !important;
+    color: rgba(150, 220, 255, 0.9) !important;
+}
+
+/* MCP Toggle Button - Match other header buttons */
+.mcp-toggle-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    margin: 0 2px !important;
+}
+
+.mcp-icon {
+    font-size: 20px !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+/* Ensure consistent icon rendering */
+button {
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+}
+
+/* Remove any emoji filters */
+.btn-icon,
+.action-btn,
+.attachment-btn,
+.send-btn-inline,
+.chat-action-btn {
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+/* Ensure hollow icons maintain their thin strokes */
+@supports (font-variation-settings: normal) {
+    .btn-icon,
+    .action-btn {
+        font-variation-settings: "wght" 100 !important;
+    }
+}
+
+/* Consistent disabled state */
+.btn-icon:disabled,
+.action-btn:disabled {
+    opacity: 0.3 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+}
+
+/* Focus visible state for accessibility */
+.btn-icon:focus-visible,
+.action-btn:focus-visible {
+    outline: 2px solid var(--accent-primary) !important;
+    outline-offset: 2px !important;
+}
+
+/* Remove focus outline for mouse users */
+.btn-icon:focus:not(:focus-visible),
+.action-btn:focus:not(:focus-visible) {
+    outline: none !important;
+}
