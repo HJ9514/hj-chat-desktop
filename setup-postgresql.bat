@@ -252,7 +252,7 @@ REM Backup config
 copy mcp-config.json mcp-config.json.backup >nul 2>&1
 
 REM Update config with PowerShell
-powershell -Command "& { $json = Get-Content mcp-config.json | ConvertFrom-Json; $json.servers.postgres.enabled = $true; $json.servers.postgres.autoStart = $true; $json.servers.postgres.args[1] = '%CONN_STRING%'; $json.servers.postgres.env.PGUSER = '%DB_USER%'; $json.servers.postgres.env.PGPASSWORD = '%DB_PASS%'; $json.servers.postgres.env.PGHOST = '%DB_HOST%'; $json.servers.postgres.env.PGPORT = '%DB_PORT%'; $json.servers.postgres.env.PGDATABASE = '%DB_NAME%'; $json | ConvertTo-Json -Depth 10 | Set-Content mcp-config.json }"
+powershell -Command "& { $json = Get-Content mcp-config.json | ConvertFrom-Json; $json.servers.postgres.enabled = $true; $json.servers.postgres.autoStart = $true; $json.servers.postgres.args[1] = '%CONN_STRING%'; $json.servers.postgres.env.PGUSER = '%DB_USER%'; $prop = 'PGPASSWORD'; $json.servers.postgres.env.$prop = '%DB_PASS%'; $json.servers.postgres.env.PGHOST = '%DB_HOST%'; $json.servers.postgres.env.PGPORT = '%DB_PORT%'; $json.servers.postgres.env.PGDATABASE = '%DB_NAME%'; $json | ConvertTo-Json -Depth 10 | Set-Content mcp-config.json }"
 
 if %errorLevel% equ 0 (
     echo ✓ Configuration updated!

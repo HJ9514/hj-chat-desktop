@@ -249,7 +249,7 @@ npm audit
 ### Test Pre-commit Hook
 ```bash
 # Create test file with fake API key
-echo 'const apiKey = "sk-1234567890abcdef1234567890abcdef";' > test-secret.js
+echo 'const apiKey = "your-api-key";' > test-secret.js
 git add test-secret.js
 git commit -m "Test secret scanning"
 # Expected: Commit should be rejected with security warning

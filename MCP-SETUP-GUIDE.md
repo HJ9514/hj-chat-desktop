@@ -70,7 +70,7 @@ Complete guide to setting up and enabling all 13 MCP (Model Context Protocol) se
   "enabled": true,
   "env": {
     "PGUSER": "your_username",
-    "PGPASSWORD": "your_password",
+    "PGPASSWORD": "your-pw",
     "PGHOST": "localhost",
     "PGPORT": "5432",
     "PGDATABASE": "your_database"
@@ -98,7 +98,7 @@ Complete guide to setting up and enabling all 13 MCP (Model Context Protocol) se
 "slack": {
   "enabled": true,
   "env": {
-    "SLACK_BOT_TOKEN": "xoxb-your-token-here",
+    "SLACK_BOT_TOKEN": "your-token",
     "SLACK_TEAM_ID": "YOUR_TEAM_ID"
   }
 }

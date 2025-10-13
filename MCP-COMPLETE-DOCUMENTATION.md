@@ -329,7 +329,7 @@ enable-everything-mcp.bat
      "enabled": true,
      "autoStart": true,
      "env": {
-       "GITHUB_TOKEN": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+       "GITHUB_TOKEN": "your-github-token"
      }
    }
    ```
@@ -378,7 +378,7 @@ enable-everything-mcp.bat
    ```bash
    sudo -u postgres psql
    CREATE DATABASE hjchat;
-   CREATE USER hjchat_user WITH PASSWORD 'secure_password';
+   CREATE USER hjchat_user WITH PASSWORD 'your-pw';
    GRANT ALL PRIVILEGES ON DATABASE hjchat TO hjchat_user;
    \q
    ```
@@ -390,10 +390,10 @@ enable-everything-mcp.bat
      "enabled": true,
      "autoStart": true,
      "args": ["-y", "@modelcontextprotocol/server-postgres",
-              "postgresql://hjchat_user:secure_password@localhost:5432/hjchat"],
+              "postgresql://hjchat_user:your-pw@localhost:5432/hjchat"],
      "env": {
        "PGUSER": "hjchat_user",
-       "PGPASSWORD": "secure_password",
+       "PGPASSWORD": "your-pw",
        "PGHOST": "localhost",
        "PGPORT": "5432",
        "PGDATABASE": "hjchat"
@@ -472,7 +472,7 @@ enable-everything-mcp.bat
      "enabled": true,
      "autoStart": true,
      "env": {
-       "SLACK_BOT_TOKEN": "xoxb-your-token-here",
+       "SLACK_BOT_TOKEN": "your-token",
        "SLACK_TEAM_ID": "T01234567"
      }
    }
@@ -571,7 +571,7 @@ enable-everything-mcp.bat
      "autoStart": true,
      "env": {
        "GOOGLE_CLIENT_ID": "123456789-xxxxx.apps.googleusercontent.com",
-       "GOOGLE_CLIENT_SECRET": "GOCSPX-xxxxxxxxxxxxxxxxxxxx",
+       "GOOGLE_CLIENT_SECRET": "your-secret",
        "GOOGLE_REFRESH_TOKEN": "1//0xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
      }
    }
@@ -626,7 +626,7 @@ enable-everything-mcp.bat
      "enabled": true,
      "autoStart": true,
      "env": {
-       "BRAVE_API_KEY": "BSAxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+       "BRAVE_API_KEY": "your-brave-api-key"
      }
    }
    ```
@@ -933,13 +933,13 @@ Instead of storing credentials in `mcp-config.json`, use environment variables:
 
 **Windows (PowerShell)**:
 ```powershell
-$env:GITHUB_TOKEN = "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+$env:GITHUB_TOKEN = "your-github-token"
 $env:SLACK_BOT_TOKEN = "xoxb-xxxxxxxxxxxx"
 ```
 
 **Linux/WSL**:
 ```bash
-export GITHUB_TOKEN="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+export GITHUB_TOKEN="your-github-token"
 export SLACK_BOT_TOKEN="xoxb-xxxxxxxxxxxx"
 ```
 
